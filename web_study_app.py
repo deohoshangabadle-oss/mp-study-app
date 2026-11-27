@@ -79,7 +79,8 @@ def make_word(title, md):
 
 with st.sidebar:
     st.header("⚙️ Settings")
-    api_key = st.text_input("Gemini API Key:", value="", type="password")
+           default_key = st.secrets.get("GEMINI_API_KEY", "")
+    api_key = st.text_input("Gemini API Key:", value=default_key, type="password")
     model_choice = st.selectbox("Primary AI Model:", ["gemini-3.5-flash", "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.1-flash-lite"])
     up_file = st.file_uploader("Upload Bare Act / Notes PDF", type=["pdf"])
 
